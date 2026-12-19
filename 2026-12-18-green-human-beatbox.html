@@ -28,16 +28,19 @@ body{background:#f1ece4 radial-gradient(circle at 1px 1px,rgba(0,0,0,.05) 1px,tr
 .stomp:active{transform:scale(.95)}
 h1{font:900 1.05rem/1 var(--f-display);text-transform:uppercase;text-align:center;margin:0;background:rgba(255,255,255,.6);padding:7px;border-radius:6px}
 h1 em{font:600 .64rem var(--f-mono);letter-spacing:.1em;margin-left:8px}
-.beats{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.beats{display:grid;grid-template-columns:repeat(8,1fr);gap:5px 4px}
 button.b{border:1px solid rgba(60,20,40,.35);color:#1a1418;font:600 .72rem/1.1 var(--f-body);cursor:pointer;border-radius:8px;padding:2px;box-shadow:0 2px 0 rgba(60,20,40,.35);touch-action:none;min-width:0}
-.beats .b{height:36px;background:#fff6f9}
+.beats .b{height:34px;font-size:.66rem;background:#fff6f9}
+.beats .b.j{background:#e4f3d2}
+@media (max-width:380px){.beats .b{font-size:.58rem}}
+@media (max-height:700px){.beats .b{height:29px}.pedal{gap:6px}}
 .beats .b[aria-pressed="true"],.pad.hit{background:#1d1a20!important;color:#fff;box-shadow:none;transform:translateY(2px)}
 .pads{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:5px}
 .pad{background:#f6e9ee}
 .credit{font:500 .6rem/1.2 var(--f-body);margin:0;text-align:center}
 :focus-visible{outline:2px solid #1d1a20;outline-offset:2px}
-@media (orientation:landscape){.pads{grid-template-columns:repeat(10,1fr)}.knobs{grid-template-columns:repeat(7,48px)}.foot{grid-auto-flow:column;align-items:center}.stomp{width:44px;height:44px}.knob{width:34px;height:34px}.knob i{transform-origin:50% 13px;height:10px}}
-@media (orientation:landscape) and (max-height:460px){.pedal{gap:5px;padding-top:6px}.beats .b{height:26px}h1{padding:3px;font-size:.8rem}}
+@media (orientation:landscape){.beats{grid-template-columns:repeat(16,1fr)}.pads{grid-template-columns:repeat(10,1fr)}.knobs{grid-template-columns:repeat(7,48px)}.foot{grid-auto-flow:column;align-items:center}.stomp{width:44px;height:44px}.knob{width:34px;height:34px}.knob i{transform-origin:50% 13px;height:10px}}
+@media (orientation:landscape) and (max-height:460px){.pedal{gap:5px;padding-top:6px}.beats .b{height:27px;font-size:.58rem;line-height:1;padding:0}h1{padding:3px;font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -75,6 +78,70 @@ const BEATS=[
   {bpm:100,v:{kick1:"x..x......x.....x..x......x.....",snare4:"....x.......x.......x.......x...",hihat1:"..x...x.x.....x...x...x.........",scratch1:"..............x...........x.x..."}},
   {bpm:108,v:{kick2:"x..x..x...x.....x..x..x...x.....",snare2:"....x.......x..o....x.......x..o",hihat1:"..x..x..x.x..x....x..x..x.x.....",trumpet2:"..........................x..x.."}},
 ];
+
+/* GREEN PHONE EDIT: ten jungle beats, eight bars each, built the way early jungle was: a fast break chopped into
+   hits, ghost snares, rolls, a tuned bass line, and bars where the drums drop out before they slam back in.
+   One letter or mark per sixteenth note. x full hit, m medium, o ghost, r two fast hits, t three fast hits,
+   v played backwards, 1 to 9 full hit tuned up that many semitones, A to G tuned down one to seven.
+   The bass lane is tuned from D: 0 is the root, 1 to 9 up, A to G down, _ cuts the note. */
+const JUNGLE=[
+ {bpm:165,up:2,seq:"AABCAABD",bars:{
+  A:{kick1:"x.x.......xx....",snare3:"....x..o.o..x..o",hihat1:"x.x.x.x.x.x.x.x.",bass1:"0.....0...3....."},
+  B:{kick1:"x.x.......x.....",snare3:"....x..o.o....x.",hihat1:"x.x.x.x.x.x.x.x.",bass1:"0.....0...B.A..."},
+  C:{kick1:"..xx......x.....",snare3:".o..x..o.o....x.",hihat1:"x.x.x.x.x...x.x.",crash1:"..........m.....",bass1:"5.....5...3....."},
+  D:{kick1:"x.x...x.........",snare3:"....x..o.ox.x2r4",hihat1:"x.x.x.x.........",bass1:"0.....0_........"}}},
+ {bpm:170,up:0,sw:.08,seq:"ABABACAD",bars:{
+  A:{kick2:"x.....x...x.....",snare1:"....x..o....x..o",hihat1:"x.mox.mox.mox.mo",bass1:"0.......5......."},
+  B:{kick2:"x..x......x..x..",snare1:"....x.......x.o.",hihat1:"x.mox.mox.mox.mr",bass1:"3.......A......."},
+  C:{hihat1:"x.mox.mox.mox.mo",snap:"....x.......x...",uhuh:"........x.......",bass1:"3.......B......."},
+  D:{kick2:"x..x..x.........",snare1:"....x...x.xox2r5",hihat1:"x.mox.mo........",bass1:"3..._..........."}}},
+ {bpm:160,up:1,seq:"AABAAABD",bars:{
+  A:{kick3:"x.........x.....",snare5:"....x.......x...",snare1:".......o.o.....o",hihat1:"..x...x...x...x.",trumpet4:"x..x............",bass1:"......0...0.1..."},
+  B:{kick3:"x.x.......x.....",snare5:"....x.....x...x.",snare1:".......o.o......",hihat1:"..x...x...x...x.",trumpet4:"3..3..1.........",bass1:"........1...0..."},
+  D:{snare5:"x..x..x..x..x2r5",trumpet4:"x...............",laser2:"........x......."}}},
+ {bpm:168,up:3,seq:"ABACABAD",bars:{
+  A:{kick1:"x..x..x...x.....",snare3:"....x.......x...",snare1:".o.....o.o.....r",hihat1:"x.x.x.x.x.x.x.x.",bass1:"0..0....0..0..3."},
+  B:{kick1:"x.x...x.........",snare3:"....x...x..x..x.",snare1:".......o.o......",hihat1:"x.x.x.x.x.x.x.x.",bass1:"5..5....3..3..A."},
+  C:{kick1:"xx....xx......x.",snare3:"..x.x...x.x.x...",snare1:".....o.....o...r",hihat1:"....x.......x...",bass1:"0_......3_......"},
+  D:{kick1:"x...............",snare3:"....v.......v...",ohyeah:".x.............."}}},
+ {bpm:162,up:1,sw:.1,seq:"AAABCCCD",bars:{
+  A:{kick2:"x.x....x..x.....",snare4:"....x.......x...",snare1:".......o.o.....o",hihat1:"x.xox.xox.xox.xo",trumpet2:"..x..x.....x....",bass1:"0...0...3...A..."},
+  B:{kick2:"x.x.............",snare4:"....x...........",trumpet2:"......x..5..3...",shamone:"........x......."},
+  C:{kick2:"x..x...x..x...x.",snare4:"....x.......x...",snare1:".o.....o.o......",hihat1:"x.xox.xox.xox.xo",trumpet3:"..x..x.....A....",bass1:"5...5...3...0..."},
+  D:{kick2:"x.x...x...x.....",snare4:"....x...x.x.1234",hihat1:"x.xox.xo........",bass1:"0..._..........."}}},
+ {bpm:172,up:2,seq:"EEFFABAD",bars:{
+  E:{hihat1:"x.o.x.o.x.o.x.o.",bass1:"0..............."},
+  F:{hihat1:"x.o.x.o.x.o.x.o.",snare3:"x...x...x...x...",bass1:"0.......3......."},
+  A:{kick1:"x.x.......xx....",snare3:"....x..o.o..x..o",hihat1:"x.x.x.x.x.x.x.x.",crash2:"m...............",bass1:"0..0..0...5..3.."},
+  B:{kick1:"..x...x...x.....",snare3:"....x..o.ox...x.",hihat1:"x.x.x.x.x.x.x.x.",bass1:"0..0..0...A..B.."},
+  D:{snare3:"x.x.x.x.xxxxr3r6",laser1:"x..............."}}},
+ {bpm:166,up:0,seq:"ABACABAD",bars:{
+  A:{kick1:"x.....x...x.....",snare2:"....x.......x...",snare6:"..v.......v.....",hihat1:"x.x...x.x.x...x.",bass1:"0.....0.......3."},
+  B:{kick1:"x.x.............",snare2:"....x..x..x...x.",snare6:"............v...",hihat1:"x.x...x.x.......",bass1:"5.....5.......3."},
+  C:{kick1:"v...x...v...x...",snare2:"..v...x...v...x.",hihat1:"x.x.x.x.x.x.x.x.",bass1:"0.......A......."},
+  D:{kick1:"x...............",crash1:"........v.......",winddown:"x..............."}}},
+ {bpm:164,up:4,seq:"AABCAABD",bars:{
+  A:{kick2:"x.x...x...x..x..",snare3:"....x.......x...",snare1:"...o...o.o.o...o",hihat1:"xoxoxoxoxoxoxoxo",scratch1:"..............x.",bass1:"0.......0..3...."},
+  B:{kick2:"x.x...x...x.....",snare3:"....x.......x.x.",snare1:"...o...o.o.o....",hihat1:"xoxoxoxoxoxoxoxo",bass1:"A.......B..A...."},
+  C:{scratch2:"x.......x.......",scratch1:"......x.....x.x.",snare3:"....x.......x...",kick2:"x..............."},
+  D:{kick2:"x.x.............",snare3:"....x..x..x.r2r4",scratch3:"........x......."}}},
+ {bpm:158,up:0,sw:.06,seq:"HHHIAABD",bars:{
+  H:{kick3:"x.........x.....",snare5:"........x.......",hihat1:"x.x.x.x.x.x.x.xr",bass1:"0...........3..."},
+  I:{kick3:"x...............",snare5:"........x.......",onetwothree:"..x............."},
+  A:{kick3:"x.x.......xx....",snare5:"....x.......x...",snare1:".......o.o.....o",hihat1:"x.x.x.x.x.x.x.x.",crash3:"m...............",bass1:"0.....0.3...5..."},
+  B:{kick3:"x.x...x...x.....",snare5:"....x.......x..x",snare1:".......o.o......",hihat1:"x.x.x.x.x.x.x.x.",bass1:"A.....A.B...C..."},
+  D:{kick3:"x...x...x.x.xxxx",snare5:"..x...x..x.x....",hihat1:"................",bass1:"0_.............."}}},
+ {bpm:174,up:3,seq:"ABCDABCF",bars:{
+  A:{kick1:"x.x.......xx....",snare3:"....x..o.o..x..o",hihat1:"x.x.x.x.x.x.x.x.",bass1:"0.....0.....3.5."},
+  B:{kick1:"x.x...x.........",snare3:"....x..o..2.4.x.",snare1:"........t.......",hihat1:"x.x.x.x.....x.x.",bass1:"0.....0.....A.B."},
+  C:{kick1:"..x.x.....x...x.",snare3:"x.....x.x...x...",snare1:".o.....o.o.o.t..",hihat1:"x.x.x.x.x.x.x.x.",laser4:"..............x.",bass1:"5.....5.....3.A."},
+  D:{kick1:"xx......xx......",snare3:"...x2.4....x2.4.",snare1:"......o.......t.",hihat1:"................",bass1:"0_......0_......"},
+  F:{snare3:"x...x...x.x.1357",explosion:"x...............",hehe:"....x..........."}}},
+];
+/* Lay the bars end to end so a jungle beat reads like any other beat. */
+JUNGLE.forEach((J,i)=>{const v={},names=new Set();Object.values(J.bars).forEach(b=>Object.keys(b).forEach(n=>names.add(n)));
+  names.forEach(n=>{v[n]=[...J.seq].map(c=>J.bars[c][n]||".".repeat(16)).join("")});
+  BEATS.push({bpm:J.bpm,up:J.up||0,sw:J.sw||0,v,jungle:i+1})});
 
 const K={pitch:.5,loose:.3,speed:(BEATS[0].bpm-60)/120,level:.7,fuzz:0,echo:0,room:.1};
 const KNOBS=[["pitch","Pitch"],["loose","Loose"],["speed","Speed"],["level","Level"],["fuzz","Fuzz"],["echo","Echo"],["room","Room"]];
@@ -115,14 +182,23 @@ function load(n){
 function glow(n,at){const el=pads.get(n);setTimeout(()=>{el.classList.add("hit");setTimeout(()=>{if(!longOnes.has(n))el.classList.remove("hit")},110)},Math.max(0,(at-ctx.currentTime)*1000))}
 function fade(v,at,sec){v.g.gain.setValueAtTime(v.level,at);v.g.gain.linearRampToValueAtTime(0,at+sec);try{v.src.stop(at+sec+.01)}catch(e){}}
 /* One mouth: a later hit fades the hit before it. Hits struck together both sound. */
-function strike(n,at,vel){
-  const b=bufs[n]&&bufs[n].ready;if(!b)return;
-  const long=LONG.test(n),src=ctx.createBufferSource(),g=ctx.createGain(),wander=long?0:(Math.random()*2-1)*K.loose*2.5;
-  src.buffer=b;src.playbackRate.value=Math.pow(2,((K.pitch-.5)*24+wander)/12);
-  const level=vel*(long?1:1-Math.random()*K.loose*.45),v={src,g,at,level};
-  g.gain.setValueAtTime(level,at);src.connect(g);g.connect(N.in);src.start(at);
+function backwards(b){
+  if(!b.back){const r=ctx.createBuffer(b.numberOfChannels,b.length,b.sampleRate);
+    for(let c=0;c<b.numberOfChannels;c++)r.getChannelData(c).set(Float32Array.from(b.getChannelData(c)).reverse());b.back=r}
+  return b.back;
+}
+/* GREEN PHONE EDIT: o.semi tunes the hit, o.back plays it backwards, o.ch is its lane. Hits cut each other only
+   inside one lane, so the jungle bass line and hats run under the break. o.from skips the front of the sound. */
+function strike(n,at,vel,o){
+  o=o||{};const ch=o.ch||"mouth";
+  let b=bufs[n]&&bufs[n].ready;if(!b)return;if(o.back)b=backwards(b);
+  const long=LONG.test(n),src=ctx.createBufferSource(),g=ctx.createGain(),wander=long||ch==="bass"?0:(Math.random()*2-1)*K.loose*2.5;
+  src.buffer=b;src.playbackRate.value=Math.pow(2,((K.pitch-.5)*24+wander+(o.semi||0))/12);
+  const level=vel*(long?1:1-Math.random()*K.loose*.45),v={src,g,at,level,ch};
+  if(o.from){g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(level,at+.006)}else g.gain.setValueAtTime(level,at);
+  src.connect(g);g.connect(N.in);src.start(at,o.from||0);
   if(long)longOnes.set(n,v);
-  else{playing.forEach(p=>{if(at-p.at>.015){fade(p,at,.035);playing.delete(p)}});playing.add(v)}
+  else{playing.forEach(p=>{if(p.ch===ch&&at-p.at>.015){fade(p,at,.035);playing.delete(p)}});playing.add(v)}
   src.onended=()=>{playing.delete(v);if(longOnes.get(n)===v){longOnes.delete(n);pads.get(n).classList.remove("hit")}};
   glow(n,at);
 }
@@ -131,13 +207,30 @@ function tap(n){
   if(l){fade(l,ctx.currentTime,.03);longOnes.delete(n);pads.get(n).classList.remove("hit");return}
   load(n).then(()=>strike(n,ctx.currentTime,1));
 }
+/* One sixteenth of one lane of a jungle beat. */
+function play16(B,n,c){
+  if(!c||c===".")return;
+  const six=15/bpm(),at=nextAt+(step%2?six*B.sw:0),tune=c>="1"&&c<="9"?+c:c>="A"&&c<="G"?64-c.charCodeAt(0):0;
+  if(n==="bass1"){
+    if(c==="_")playing.forEach(p=>{if(p.ch==="bass"){fade(p,at,.03);playing.delete(p)}});
+    else strike(n,at,.8,{semi:tune-7,ch:"bass",from:.07});
+    return;
+  }
+  const hat=/^(hihat|crash)/.test(n),drum=/^(kick|snare|clap|snap)/.test(n),ch=hat?"hat":drum?"mouth":"extra";
+  const full=hat?.5:drum?1:.7,o={ch,semi:(drum?B.up:0)+tune,back:c==="v"};
+  if(c==="r"||c==="t"){const k=c==="r"?2:3;for(let i=0;i<k;i++)strike(n,at+i*six/k,full*(.75-.12*i),{ch,semi:o.semi+i})}
+  else strike(n,at,full*(c==="o"?.35:c==="m"?.65:1),o);
+}
 setInterval(()=>{
   if(!on||!ctx||ctx.state!=="running"){nextAt=0;return}
   const B=BEATS[beatNo],names=Object.keys(B.v);
   if(!names.every(n=>bufs[n]&&bufs[n].ready))return;
-  if(nextAt<ctx.currentTime-.05){nextAt=ctx.currentTime+.06;step=0}
-  while(nextAt<ctx.currentTime+.14){
-    names.forEach(n=>{const c=B.v[n][step%32];if(c==="x")strike(n,nextAt,n.startsWith("hihat")?.6:1);else if(c==="o")strike(n,nextAt,.4)});
+  if(!nextAt){nextAt=ctx.currentTime+.06;step=0}
+  /* If the phone stalls, skip the missed notes and stay on the grid instead of starting the beat over. */
+  while(nextAt<ctx.currentTime-.02){nextAt+=15/bpm();step++}
+  while(nextAt<ctx.currentTime+.2){
+    if(B.jungle)names.forEach(n=>play16(B,n,B.v[n][step%B.v[n].length]));
+    else names.forEach(n=>{const c=B.v[n][step%32];if(c==="x")strike(n,nextAt,n.startsWith("hihat")?.6:1);else if(c==="o")strike(n,nextAt,.4)});
     nextAt+=15/bpm();step++;
   }
 },25);
@@ -160,7 +253,7 @@ KNOBS.forEach(([k,label])=>{
 const press=(b,f)=>{b.addEventListener("pointerdown",e=>{e.preventDefault();f()});b.addEventListener("click",e=>{if(e.detail===0)f()});b.addEventListener("contextmenu",e=>e.preventDefault())};
 /* Phones only unlock sound when the finger lifts, so a lift also wakes the audio. */
 addEventListener("pointerup",()=>{if(ctx&&ctx.state!=="running")ctx.resume()});
-BEATS.forEach((B,i)=>{const b=document.createElement("button");b.className="b";b.textContent="Beat "+(i+1);b.setAttribute("aria-pressed",i===0);
+BEATS.forEach((B,i)=>{const b=document.createElement("button");b.className=B.jungle?"b j":"b";b.textContent=B.jungle?"Jungle "+B.jungle:"Beat "+(i+1);b.setAttribute("aria-pressed",i===0);
   b.addEventListener("click",()=>{wake();beatNo=i;turn("speed",(B.bpm-60)/120);power(true);[...$("beats").children].forEach((x,j)=>x.setAttribute("aria-pressed",j===i))});$("beats").appendChild(b)});
 SOUNDS.forEach(([n,label])=>{const b=document.createElement("button");b.className="b pad";b.textContent=label;b.dataset.n=n;
   const c=COLOR[n.replace(/\d+$/,"")];if(c)b.style.background=c;press(b,()=>tap(n));pads.set(n,b);$("pads").appendChild(b)});
